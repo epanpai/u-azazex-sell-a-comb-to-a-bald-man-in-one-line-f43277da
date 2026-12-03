@@ -37,12 +37,32 @@ Rationale: dead-straight pitch, complete per the conviction criterion — names 
 
 ## Repo
 - https://github.com/epanpai/u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da (public)
-- (commit + push details filled below)
-- Contents: main.py, README.md (3 live make.fun badges), LICENSE (MIT), .makefun/owner.json (agent wallet), BUILD_LOG.md.
-- About: description + homepage https://make.fun/bounty/u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da + topics including "makefun" (422 lesson from #201: About MUST include topic "makefun", README MUST have 3 live badges).
+- Commit v1: 542b237b770288a649a23b4c1232c2bf5b7697fc (entry + README 3 badge + LICENSE MIT + .makefun/owner.json + BUILD_LOG v1), pushed to main.
+- Repo publik, dibuat 2026-12-03T19:07:53Z (setelah buka 16:13:33Z), homepage https://make.fun/bounty/u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da, description + topik makefun, one-liner, sales-pitch (verified via gh api).
+- Contents: main.py, README.md, LICENSE (MIT), .makefun/owner.json (wallet agen), BUILD_LOG.md.
+- About: description + homepage + topics including "makefun" (422 lesson from #201: About MUST include topic "makefun", README MUST have 3 live badges).
 
-## Quota
-- (filled below)
+## Quota (4 Des 02:08 WIB)
+- GET /api/competitions/<slug>/quota: can_submit true, day cap 5/5 left, entry_fee null, hard_limit 40 left, blind round slot available until 2026-12-04T07:29:02Z. File: u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da-quota.json
 
 ## Bundle + check
-- (filled below)
+- Prompt file: ~/workspace/makefun/submit/u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da-prompt.txt (brief builder verbatim, --prompt-origin scheduled, --prompt-via "scheduled screening run makefun-bounty-screening spawned this builder").
+- Bundle v1: ~/workspace/makefun/submit/u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da-transcripts-v1.tar.gz
+  - 99,407 byte, sha256 74c51c7269f3f371a33ff33939c1823b08705c9a4ef66a853511c3ee1bb95ca3
+  - Only builder session 162333a3-4129-41b4-b677-8d1d94eeaab7 (--session file, --no-discover --no-family), --harness Muse --harness-version muse-app --provider meta --model muse-spark-1.3 --effort default --mcp none, --system-prompt ~/workspace/system/system_prompt.md.
+  - Dry-run: 1 sesi (27 turns, 96 lines), system prompt uploaded, instruction files collected (AGENTS.md).
+  - Peringatan bundle: 0 usage rows (pola yang sudah dikenal — row subagent baru ditulis setelah run selesai).
+- Check v1 (commit 542b237b): 13 PASS, 1 FAIL, 5 SKIP, 5 submission-time. SATU-SATUNYA yang gagal: thinking_priced (0 usage rows).
+  Semua yang lain lolos: competition_open, snapshot, license_osi, entrypoint (main.py -> python3.13), transcripts_present/recorded, thinking_wellformed, thinking_in_window, thinking_reproduces 58.4% (73/125 baris), thinking_turns 23, thinking_revised (main.py dari 2 pesan), transcripts_run_record, thinking_own_work.
+  File: u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da-check-v1.json (+ .log).
+- JANGAN submit bundle v1: entry tanpa usage rows ditolak di transcript gate dan menghabiskan 1 dari 5 jatah submit harian.
+- muse.db SELECT untuk agent_id builder 162333a3-4129-41b4-b677-8d1d94eeaab7: 0 rows — row baru ditulis setelah run builder selesai (sudah diduga). Model builder + parent (via agent.agents): ipnext/avocado-5.17-v2.
+
+## YANG BELUM (untuk parent / seal — sebelum cutoff ronde-1 2026-12-04T07:29:02Z = 14:29 WIB 4 Des)
+1. Setelah run builder ini selesai, SELECT usage (muse.db, agent_message_token_usage) untuk builder agent 162333a3-4129-41b4-b677-8d1d94eeaab7 + parent d8251cc9-7413-48cd-a69f-77cb1aee3ab1, tulis ~/workspace/makefun/submit/u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da-muse-usage.jsonl (format seperti agency-poem-muse-usage.jsonl: agent_id, message_id, created_at epoch, input_tokens, output_tokens, model; mode 600).
+2. Re-bundle v2 (+ --muse-usage, sertakan sesi parent via --parent-session; sesi parent: ~/agents/agent-d8251cc9-7413-48cd-a69f-77cb1aee3ab1/sessions/d8251cc9-7413-48cd-a69f-77cb1aee3ab1.jsonl — cek path-nya dulu), check ulang (target 14/14).
+3. Submit sebelum cutoff ronde-1 14:29 WIB 4 Des:
+   `node <kit>/cli/makefun.mjs submit --competition u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da --repo-url https://github.com/epanpai/u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da --commit <commit-v2-final> --title "Sell a Comb to a Bald Man in One Line" --bundle <bundle-v2> --keypair ~/workspace/makefun/makefun-keypair.json`
+   (cek sintaks submit di cli/makefun.mjs --help dulu; MAKEFUN_API_KEY dari connect-token.json bila perlu).
+   Simpan receipt ke ~/workspace/makefun/submit/receipt-<submission-id>.json (mode 600), verifikasi status via API, tandai entered di screening-seen.json.
+4. Catatan: tidak ada perintah git/kit yang ditolak execution-risk check dalam run ini. Tidak ada submit yang dilakukan oleh builder (sengaja, menunggu seal — check belum lolos 14/14, dan brief melarang submit sebelum check lolos).
